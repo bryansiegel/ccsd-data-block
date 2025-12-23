@@ -1,0 +1,175 @@
+<div>
+    <style type="text/css">
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .chart {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .chart.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #1671b7;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .label {
+            color: #4b5563;
+            font-size: 14px;
+        }
+    </style>
+    <div class="stats-grid">
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-target="98">98</div>
+
+            <div class="label">Classrooms filled with a licensed educator (%)</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-target="7">7</div>
+
+            <div class="label">New or rebuilt campuses opened</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-text="Crossing Guards">Crossing Guards</div>
+
+            <div class="label">Added to middle schools + 3 pilot high schools</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-text="530+ / 4000+">530+ / 4000+</div>
+
+            <div class="label">Family home visits &amp; re-engagement calls</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-target="180000">180,000</div>
+
+            <div class="label">Meals served on the first day of school</div>
+        </div>
+        <!-- New Stats -->
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-target="9417">9,417</div>
+
+            <div class="label">Per Student Spending ($)</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-text="320,000+">320,000+</div>
+
+            <div class="label">Total Students</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-text="43,000+">43,000+</div>
+
+            <div class="label">Total Employees</div>
+        </div>
+
+        <div class="chart show">
+            <div class="icon">&nbsp;</div>
+
+            <div class="value" data-text="7,910 sq mi">7,910 sq mi</div>
+
+            <div class="label">Coverage Area</div>
+        </div>
+    </div>
+    <script>
+        // Animate charts in sequence
+        const charts = document.querySelectorAll('.chart');
+        charts.forEach((chart, i) => {
+            setTimeout(() => {
+                chart.classList.add('show');
+            }, i * 200);
+        });
+
+        // Count-up animation
+        function animateValue(el, target, duration) {
+            let start = 0;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                let progress = timestamp - startTime;
+                let percent = Math.min(progress / duration, 1);
+                el.textContent = Math.floor(percent * target).toLocaleString();
+                if (progress < duration) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Apply animations
+        const values = document.querySelectorAll('.value');
+        values.forEach(el => {
+            const target = el.getAttribute('data-target');
+            const text = el.getAttribute('data-text');
+
+            if (target) {
+                animateValue(el, parseInt(target), 2000); // 2s animation
+            } else if (text) {
+                // If it’s text (not a number), just replace after a delay
+                setTimeout(() => {
+                    el.textContent = text;
+                }, 1200);
+            }
+        });</script>
+</div>
